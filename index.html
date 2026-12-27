@@ -1,0 +1,1416 @@
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#080611">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">  
+<title>DAVILA SYSTEM 2.0</title>  <style>  
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');  
+  
+:root{  
+  --bg:#080611;  
+  --panel:#110d20;  
+  --panel2:#171128;  
+  --purple:#a855f7;  
+  --purple2:#7028d8;  
+  --cyan:#63e6ff;  
+  --text:#f5f0ff;  
+  --muted:#89819f;  
+  --line:#2c2142;  
+  --green:#6ee7b7;  
+  --red:#fb7185;  
+}  
+  
+*{box-sizing:border-box;margin:0;padding:0}  
+  
+body{  
+  background:radial-gradient(ellipse at 50% -20%,#39205c 0%,transparent 45%),var(--bg);  
+  color:var(--text);  
+  font-family:Inter,sans-serif;  
+  min-height:100vh;  
+  padding-bottom:100px;  
+}  
+  
+button{font:inherit;cursor:pointer}  
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}  
+.app{max-width:650px;margin:auto;padding:20px 17px}  
+  
+.topbar{  
+  display:flex;  
+  justify-content:space-between;  
+  align-items:center;  
+  margin-bottom:25px;  
+}  
+  
+.logo{  
+  font-family:Orbitron,sans-serif;  
+  font-size:15px;  
+  font-weight:800;  
+  letter-spacing:2px;  
+}  
+  
+.logo span{color:var(--purple)}  
+.system-label{font-size:9px;color:var(--cyan);letter-spacing:2px;margin-top:5px}  
+  
+.top-icon{  
+  width:40px;height:40px;  
+  border:1px solid var(--line);  
+  background:var(--panel);  
+  color:var(--cyan);  
+  border-radius:13px;  
+  font-size:18px;  
+}  
+  
+.page{display:none;animation:appear .3s ease}  
+.page.active{display:block}  
+  
+@keyframes appear{  
+  from{opacity:0;transform:translateY(8px)}  
+  to{opacity:1;transform:translateY(0)}  
+}  
+  
+.eyebrow{  
+  color:var(--cyan);  
+  font-size:10px;  
+  font-weight:700;  
+  letter-spacing:2px;  
+  text-transform:uppercase;  
+  margin-bottom:9px;  
+}  
+  
+h1{font-family:Orbitron,sans-serif;font-size:23px;line-height:1.4}  
+.subtitle{color:var(--muted);font-size:12px;line-height:1.7;margin-top:7px}  
+  
+.hero{  
+  position:relative;  
+  overflow:hidden;  
+  background:linear-gradient(135deg,#25113e,#120c21 65%,#0e1428);  
+  border:1px solid #57317b;  
+  border-radius:23px;  
+  padding:22px 19px;  
+  margin:22px 0;  
+}  
+  
+.hero:after{  
+  content:"";  
+  position:absolute;  
+  width:180px;height:180px;  
+  border:1px solid #a855f733;  
+  border-radius:50%;  
+  right:-65px;top:-70px;  
+  box-shadow:0 0 0 20px #a855f710,0 0 0 40px #a855f708;  
+}  
+  
+.hero-top{  
+  display:flex;  
+  align-items:center;  
+  justify-content:space-between;  
+  position:relative;  
+  z-index:1;  
+}  
+  
+.rank{color:var(--cyan);font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:3px}  
+.hunter-name{font-family:Orbitron,sans-serif;font-size:19px;margin-top:7px}  
+.hunter-caption{color:#a99bbd;font-size:10px;margin-top:5px}  
+  
+.level-circle{  
+  width:83px;height:83px;  
+  border-radius:50%;  
+  display:grid;  
+  place-items:center;  
+  background:conic-gradient(var(--cyan) 0%,#5b2c90 0%);  
+  position:relative;  
+}  
+  
+.level-circle:before{  
+  content:"";  
+  position:absolute;  
+  inset:6px;  
+  background:#180e2b;  
+  border-radius:50%;  
+}  
+  
+.level-inner{position:relative;text-align:center}  
+.level-inner strong{display:block;font-family:Orbitron;font-size:23px}  
+.level-inner small{font-size:8px;color:var(--muted)}  
+  
+.xp-section{margin-top:23px;position:relative;z-index:1}  
+.xp-info{display:flex;justify-content:space-between;font-size:10px;color:#c9bddc;margin-bottom:8px}  
+  
+.bar{width:100%;height:7px;background:#302343;border-radius:20px;overflow:hidden}  
+.bar-fill{  
+  height:100%;width:0%;  
+  background:linear-gradient(90deg,var(--purple),var(--cyan));  
+  border-radius:20px;  
+  transition:width .4s;  
+}  
+  
+.section-head{  
+  display:flex;  
+  justify-content:space-between;  
+  align-items:center;  
+  margin:27px 0 13px;  
+}  
+  
+.section-head h2{font-family:Orbitron;font-size:13px;letter-spacing:1px}  
+.section-head span{font-size:10px;color:var(--muted)}  
+  
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}  
+  
+.stat{  
+  background:linear-gradient(160deg,#1b1230,#100c1b);  
+  border:1px solid var(--line);  
+  padding:14px 8px;  
+  border-radius:15px;  
+  text-align:center;  
+}  
+  
+.stat-icon{font-size:19px}  
+.stat strong{display:block;font-family:Orbitron;font-size:17px;margin:8px 0 4px}  
+.stat small{font-size:9px;color:var(--muted)}  
+  
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}  
+  
+.overview{  
+  padding:16px;  
+  background:#120e20;  
+  border:1px solid var(--line);  
+  border-radius:16px;  
+}  
+  
+.overview span{font-size:10px;color:var(--muted)}  
+.overview strong{display:block;font-family:Orbitron;font-size:23px;margin-top:9px}  
+.overview small{font-size:9px;color:var(--cyan)}  
+  
+.quest-preview{  
+  background:linear-gradient(110deg,#211333,#120e20);  
+  border:1px solid #533174;  
+  padding:17px;  
+  border-radius:17px;  
+}  
+  
+.quest-preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}  
+.quest-preview h3{font-size:13px}  
+.quest-preview p{font-size:10px;color:var(--muted);margin-top:5px}  
+  
+.tag{background:#48246a;color:#d9b7ff;padding:6px 9px;border-radius:7px;font-size:9px;font-weight:700}  
+  
+.primary-btn{  
+  border:0;  
+  background:linear-gradient(100deg,#8539d8,#5725a7);  
+  color:white;  
+  padding:12px 17px;  
+  border-radius:11px;  
+  font-weight:700;  
+  font-size:11px;  
+  width:100%;  
+  margin-top:15px;  
+  box-shadow:0 5px 20px #8539d833;  
+}  
+  
+.secondary-btn{border:1px solid var(--line);background:#191329;color:var(--text);padding:10px 13px;border-radius:10px;font-size:11px}  
+  
+.quest-card{  
+  background:linear-gradient(120deg,#19112a,#100d1c);  
+  border:1px solid var(--line);  
+  border-radius:17px;  
+  padding:16px;  
+  margin-top:12px;  
+}  
+  
+.quest-card.completed{border-color:#397e6a}  
+  
+.quest-top{display:flex;align-items:center;gap:12px}  
+  
+.quest-icon{  
+  width:43px;height:43px;  
+  background:#291641;  
+  border:1px solid #543078;  
+  border-radius:13px;  
+  display:grid;  
+  place-items:center;  
+  font-size:20px;  
+}  
+  
+.quest-info{flex:1}  
+.quest-info h3{font-size:13px}  
+.quest-info p{font-size:10px;color:var(--muted);margin-top:5px}  
+.xp-tag{color:var(--cyan);font-family:Orbitron;font-size:10px}  
+.quest-desc{color:#a99fb9;font-size:10px;line-height:1.6;margin:13px 0}  
+  
+.quest-actions{display:flex;align-items:center;gap:8px}  
+.quest-actions button{border:1px solid #533174;background:#251637;color:#fff;padding:9px 12px;border-radius:9px;font-size:11px}  
+.quest-actions button.add{flex:1;background:#5727a0}  
+.quest-actions button:disabled{opacity:.4;cursor:not-allowed}  
+.count{min-width:55px;text-align:center;font-size:11px;color:var(--cyan)}  
+  
+.week-card{background:#121020;border:1px solid var(--line);padding:17px;border-radius:17px}  
+.week-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:13px}  
+.week-top strong{color:var(--cyan)}  
+.week-note{color:var(--muted);font-size:10px;line-height:1.6;margin-top:12px}  
+.page-heading{margin-bottom:22px}  
+  
+.status-panel{  
+  background:linear-gradient(135deg,#211337,#100d1d);  
+  border:1px solid #50316e;  
+  padding:19px;  
+  border-radius:19px;  
+  margin-top:18px;  
+}  
+  
+.status-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}  
+.status-row:last-child{border:0}  
+.status-row span{color:var(--muted)}  
+  
+.anatomy-box{  
+  background:radial-gradient(ellipse at 50% 35%,#29163f 0%,#110d1e 70%);  
+  border:1px solid #48305e;  
+  border-radius:20px;  
+  padding:18px 14px;  
+  margin-top:15px;  
+  text-align:center;  
+  position:relative;  
+  overflow:hidden;  
+}  
+  
+.anatomy-tabs{display:flex;gap:8px;margin-bottom:12px}  
+.anatomy-tabs button{  
+  flex:1;padding:11px;background:#211632;color:var(--muted);  
+  border:1px solid var(--line);border-radius:10px;  
+  font-size:10px;font-weight:700;letter-spacing:1px;  
+}  
+  
+.anatomy-tabs button.active{color:white;background:linear-gradient(110deg,#7133ae,#42206d);border-color:var(--purple)}  
+.anatomy-model-wrap{display:flex;justify-content:center;align-items:center;min-height:300px}  
+.anatomy-box svg{width:100%;max-width:250px;height:300px;overflow:visible}  
+.body-outline{fill:#21142e;stroke:#b98be5;stroke-width:1.8;stroke-linejoin:round}  
+.muscle{fill:#a855f7;stroke:#d9b8ff;stroke-width:.7;opacity:.8}  
+.muscle-secondary{fill:#7034a8;stroke:#bd8af0;stroke-width:.6;opacity:.85}  
+.body-line{stroke:#b98be5;stroke-width:1.1;fill:none;opacity:.75;stroke-linecap:round}  
+.anatomy-label{color:var(--cyan);font-family:Orbitron;font-size:9px;letter-spacing:2px;margin-top:2px}  
+.anatomy-legend{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}  
+.legend-item{display:flex;align-items:center;gap:8px;background:#1a1229;border:1px solid #352347;padding:9px;border-radius:9px;text-align:left;font-size:9px;color:#c9bddc}  
+.legend-dot{width:9px;height:9px;border-radius:50%;background:#a855f7;flex-shrink:0}  
+.legend-dot.secondary{background:#7034a8}  
+  
+.calendar-wrap{background:#120e20;border:1px solid var(--line);border-radius:16px;padding:15px}  
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}  
+.calendar-header strong{font-size:12px}  
+.calendar-header button{background:#251637;border:1px solid var(--line);color:white;border-radius:8px;padding:7px 10px}  
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}  
+.calendar div{font-size:10px;padding:9px 0;border-radius:8px;color:#b4a9c4}  
+.calendar .day-name{color:var(--muted);font-weight:700}  
+.calendar .done{background:#48246a;color:white}  
+.calendar .today{border:1px solid var(--cyan);color:var(--cyan)}  
+  
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}  
+.badge-item{text-align:center;padding:15px 6px;border:1px solid var(--line);background:#120e20;border-radius:14px;opacity:.4}  
+.badge-item.unlocked{opacity:1;border-color:#7140a2;background:linear-gradient(150deg,#28143e,#120e20)}  
+.badge-item .emoji{font-size:23px}  
+.badge-item strong{display:block;font-size:10px;margin-top:9px}  
+.badge-item small{display:block;font-size:8px;color:var(--muted);margin-top:5px}  
+  
+.history-item{display:flex;justify-content:space-between;padding:13px 14px;background:#120e20;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:10px}  
+.history-item span{color:var(--cyan)}  
+  
+.setting-item{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#120e20;border:1px solid var(--line);border-radius:13px;margin-top:9px}  
+.setting-item strong{font-size:12px}  
+.setting-item p{font-size:9px;color:var(--muted);margin-top:5px}  
+  
+.toggle{width:42px;height:23px;border-radius:20px;background:#40334f;border:0;position:relative}  
+.toggle:after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;background:white;border-radius:50%;transition:.2s}  
+.toggle.on{background:#8539d8}  
+.toggle.on:after{left:22px}  
+  
+.bottom-nav{  
+  position:fixed;bottom:0;left:0;right:0;z-index:20;  
+  background:#0d0917ed;border-top:1px solid #332344;  
+  backdrop-filter:blur(18px);  
+  display:flex;justify-content:center;  
+  padding:10px 4px calc(10px + env(safe-area-inset-bottom));  
+}  
+  
+.nav-inner{display:flex;justify-content:space-around;width:100%;max-width:650px}  
+.nav-btn{border:0;background:transparent;color:#71677f;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;min-width:55px}  
+.nav-btn .nav-icon{font-size:19px}  
+.nav-btn.active{color:var(--cyan)}  
+  
+.modal-bg{display:none;position:fixed;inset:0;z-index:50;background:#05030bdc;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}  
+.modal-bg.show{display:flex}  
+.modal{width:100%;max-width:360px;background:linear-gradient(150deg,#291542,#100c1d);border:1px solid #8850b8;border-radius:22px;padding:26px;text-align:center;box-shadow:0 0 50px #a855f733;animation:modalIn .25s ease}  
+  
+@keyframes modalIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}  
+.modal-symbol{font-size:42px;margin-bottom:12px}  
+.modal h2{font-family:Orbitron;font-size:19px;color:var(--cyan)}  
+.modal p{font-size:11px;color:#b7a9c8;line-height:1.7;margin-top:12px}  
+.modal-actions{display:flex;gap:9px;margin-top:20px}  
+.modal-actions button{flex:1;padding:12px 8px;border-radius:10px;font-size:10px;font-weight:700;border:1px solid var(--line)}  
+.cancel-btn{background:#21182f;color:#c7bad7}  
+.danger-btn{background:linear-gradient(110deg,#9b2449,#641b38);color:white;border-color:#c04b70!important}  
+  
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-100px);z-index:100;background:#241438;border:1px solid #8750bb;color:white;padding:12px 17px;border-radius:12px;font-size:11px;transition:.3s;max-width:90%;text-align:center}  
+.toast.show{transform:translate(-50%,0)}  
+  
+.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(circle,#30134f,#080611 65%);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;transition:opacity .5s,visibility .5s}  
+.intro.hide{opacity:0;visibility:hidden}  
+.intro small{color:var(--cyan);letter-spacing:5px;font-size:10px}  
+.intro h1{font-family:Orbitron;font-size:32px;margin:17px 0;color:white;text-shadow:0 0 25px #a855f7}  
+.intro button{margin-top:22px;padding:15px 45px;border:1px solid var(--cyan);background:#321751;color:white;border-radius:10px;font-family:Orbitron;letter-spacing:3px;box-shadow:0 0 25px #a855f755}  
+  
+.hunter-name-input{width:min(290px,82vw);margin-top:22px;padding:14px 16px;border:1px solid #63e6ff88;border-radius:12px;background:#100c1d;color:#fff;text-align:center;font:600 13px Inter,sans-serif;letter-spacing:1.5px;outline:none;box-shadow:0 0 18px #63e6ff18;transition:.25s}
+.hunter-name-input:focus{border-color:var(--cyan);box-shadow:0 0 22px #63e6ff55}
+.hunter-name-input::placeholder{color:#8e86a4}
+.name-error{min-height:16px;margin-top:8px;color:#fb7185;font-size:10px;letter-spacing:1px}
+.notice{font-size:9px;color:var(--muted);line-height:1.7;margin-top:20px;text-align:center}  
+  
+@media(max-width:380px){  
+  .app{padding:16px 12px}  
+  h1{font-size:20px}  
+  .stats-grid{gap:6px}  
+  .stat{padding:12px 4px}  
+  .anatomy-box svg{max-width:220px}  
+}  
+</style>  </head>  <body>  <div class="intro" id="intro">  
+  <small>HUNTER REGISTRATION SYSTEM</small>  
+  <h1>DAVILA<br>SYSTEM</h1>  
+  <p style="color:#a99bbd;font-size:11px;letter-spacing:2px">YOUR JOURNEY STARTS NOW</p>
+  <input class="hunter-name-input" id="hunterNameInput" type="text" maxlength="24" autocomplete="nickname" placeholder="ENTER YOUR NAME" aria-label="Enter your hunter name">
+  <div class="name-error" id="nameError"></div>
+  <button onclick="startSystem()">ARISE</button>
+</div>
+<audio id="ariseAudio" preload="auto" src="data:audio/mpeg;base64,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SUSK6qICyUGUqQxUBzgqTBLQK1Oj9Wibl4Z0o4pidPYAgUqWzDsfvAtAzZ7WZjFN1M6jIjTo8/MZ0LvocEYYKy9wz2TSqTaXNVHlhCFdhAgxGzmff0t3VV8zLP/7cGT9ABM3Mtz55hW4L4ZKzwRFtQuYj3HnoFJgkoArvAAABL8lvxxgEHG6H2VoJiADBIZfQQQLg4e1oL2aBj2r6m+KdOvpRSqJT++/0N+S+p/ySniWaHMEONuZX87yGDzLALeJoX8vBtpZWEiJscKPVtE9l7V64vafWM2sDDmv5HGUl/zLbUqX8peqtx5S5alZVL+HtSb//9MqIKibSza4J1ypYc8ioY/IOqJatYykTQJcwkUOZKTIZQTP64YDQhQPKuqDtbPEXyHz2IazCdR6V66Mi7/4i4Y6XhnhkRFOorgAJRuC1nIzK6GT4RUPk4EeSkQyOolX4KNngqFTlGmQk1yAaFST2BoOKypKeIhMRCVM6+n2Z14o/UdesiE3MDSUSSYLjiALzrAk8MkQrQYV/MY2ZUf///P/+3Bk+4AC8zLZ+wkbGCkACr8AAAEMtVld55hO4JGAKjgAAAQjy82Y4nWVdIgsSDrp2HQlnf//5ZNMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tgZP0AAt4+VvnjFOAqgPpPDOkkCNQ/N8ekykC0ESWwkIiYVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAf4AAAAgAAA/wAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU="></audio>  <div class="toast" id="toast"></div>  <div class="app">  <header class="topbar">  
+  <div>  
+    <div class="logo">DAVILA <span>SYSTEM</span></div>  
+    <div class="system-label">SHADOW INTERFACE 2.0</div>  
+  </div>  
+  <button class="top-icon" onclick="showPage('settings')">⚙</button>  
+</header>  <!-- DASHBOARD -->  <section class="page active" id="dashboard">    <div class="eyebrow" id="currentDate">SYSTEM ONLINE</div>  
+  <h1>Welcome, Hunter.</h1>  
+  <p class="subtitle">Setiap langkah kecil adalah bagian dari perkembanganmu.</p>    <div class="hero">  
+    <div class="hero-top">  
+      <div>  
+        <div class="rank" id="rankName">E-RANK HUNTER</div>  
+        <div class="hunter-name" id="dashboardPlayerName">DAVILA</div>  
+        <div class="hunter-caption">PLAYER STATUS: ACTIVE</div>  
+      </div>  
+      <div class="level-circle" id="levelCircle">  
+        <div class="level-inner">  
+          <strong id="level">1</strong>  
+          <small>LEVEL</small>  
+        </div>  
+      </div>  
+    </div>  <div class="xp-section">  
+  <div class="xp-info">  
+    <span>EXPERIENCE POINT</span>  
+    <span id="expText">0 / 100 XP</span>  
+  </div>  
+  <div class="bar"><div class="bar-fill" id="expBar"></div></div>  
+</div>
+
+  </div>    <div class="section-head">  
+    <h2>PLAYER ATTRIBUTES</h2>  
+    <span>YOUR STATUS</span>  
+  </div>    <div class="stats-grid">  
+    <div class="stat"><div class="stat-icon">⚔️</div><strong id="str">1</strong><small>STRENGTH</small></div>  
+    <div class="stat"><div class="stat-icon">⚡</div><strong id="agi">1</strong><small>AGILITY</small></div>  
+    <div class="stat"><div class="stat-icon">🛡️</div><strong id="vit">1</strong><small>VITALITY</small></div>  
+    <div class="stat"><div class="stat-icon">🧠</div><strong id="dis">1</strong><small>DISCIPLINE</small></div>  
+  </div>    <div class="section-head">  
+    <h2>PLAYER OVERVIEW</h2>  
+    <span>STATISTICS</span>  
+  </div>    <div class="overview-grid">  
+    <div class="overview"><span>TOTAL EXPERIENCE</span><strong id="totalXP">0</strong><small>XP EARNED</small></div>  
+    <div class="overview"><span>COMPLETED SESSIONS</span><strong id="totalSessions">0</strong><small>TRAINING RECORDS</small></div>  
+    <div class="overview"><span>DAILY QUEST</span><strong id="questDone">0/5</strong><small>QUEST PROGRESS</small></div>  
+    <div class="overview"><span>ACTIVE DAYS</span><strong id="streak">0</strong><small>RECORDED DAYS</small></div>  
+  </div>    <div class="section-head">  
+    <h2>WEEKLY CHALLENGE</h2>  
+    <span>3 SESSIONS</span>  
+  </div>    <div class="week-card">  
+    <div class="week-top">  
+      <span>Weekly Training Goal</span>  
+      <strong id="weekProgress">0 / 3</strong>  
+    </div>  
+    <div class="bar"><div class="bar-fill" id="weekBar"></div></div>  
+    <p class="week-note" id="weeklyQuestText">Selesaikan 3 sesi latihan dalam satu minggu untuk mendapatkan bonus 100 XP.</p>  
+  </div>    <div class="section-head">  
+    <h2>DAILY MISSION</h2>  
+    <span>AVAILABLE NOW</span>  
+  </div>    <div class="quest-preview">  
+    <div class="quest-preview-top">  
+      <div>  
+        <h3>Daily Training Quest</h3>  
+        <p>Lima latihan sederhana untuk membangun kebiasaan.</p>  
+      </div>  
+      <span class="tag">+120 XP</span>  
+    </div>  
+    <button class="primary-btn" onclick="showPage('quests')">OPEN QUEST CENTER →</button>  
+  </div>    <p class="notice">SYSTEM REMINDER: Istirahat juga merupakan bagian dari perkembangan. Sesuaikan latihan dengan kemampuanmu.</p>  
+</section>  <!-- QUESTS -->  <section class="page" id="quests">  
+  <div class="page-heading">  
+    <div class="eyebrow">MISSION CENTER</div>  
+    <h1>Daily Quests</h1>  
+    <p class="subtitle">Selesaikan misi sesuai kemampuanmu untuk mendapatkan XP.</p>  
+  </div>    <div class="week-card">  
+    <div class="week-top">  
+      <span>Today's Progress</span>  
+      <strong id="questProgressText">0 / 5</strong>  
+    </div>  
+    <div class="bar"><div class="bar-fill" id="questProgressBar"></div></div>  
+  </div>    <div id="questList"></div>    <div class="section-head"><h2>WEEKLY MISSION</h2><span>REWARD +100 XP</span></div>  
+  <div class="week-card">  
+    <div class="week-top">  
+      <span>Complete 3 sessions</span>  
+      <strong id="weeklyQuestBar">0 / 3</strong>  
+    </div>  
+    <div class="bar"><div class="bar-fill" id="weeklyBar"></div></div>  
+    <p class="week-note">Bonus diberikan satu kali setiap minggu setelah target tercapai.</p>  
+  </div>    <p class="notice">Berhenti jika merasa sakit, pusing, atau tidak nyaman. Tidak perlu memaksakan diri menyelesaikan quest.</p>  
+</section>  <!-- STATUS -->  <section class="page" id="statusPage">  
+  <div class="page-heading">  
+    <div class="eyebrow">HUNTER PROFILE</div>  
+    <h1>Player Status</h1>  
+    <p class="subtitle">Informasi perkembangan dan atribut hunter.</p>  
+  </div>    <div class="status-panel">  
+    <div class="eyebrow">CURRENT RANK</div>  
+    <h1 id="statusRank">E-RANK</h1>  
+    <div class="status-row"><span>Player Name</span><strong id="statusPlayerName">DAVILA</strong></div>  
+    <div class="status-row"><span>Current Level</span><strong id="statusLevel">1</strong></div>  
+    <div class="status-row"><span>Total XP</span><strong id="statusXP">0</strong></div>  
+    <div class="status-row"><span>Total Sessions</span><strong id="statusSessions">0</strong></div>  
+  </div>    <div class="section-head"><h2>BODY STATUS SCANNER</h2><span>EDUCATIONAL VIEW</span></div>    <div class="anatomy-box">  
+    <div class="anatomy-tabs">  
+      <button class="active" id="frontBtn" onclick="changeAnatomy('front')">FRONT VIEW</button>  
+      <button id="backBtn" onclick="changeAnatomy('back')">BACK VIEW</button>  
+    </div>  <div class="anatomy-model-wrap">  
+  <svg viewBox="0 0 200 280" id="anatomyModel" aria-label="Ilustrasi anatomi bagian depan">  
+    <circle cx="100" cy="25" r="17" class="body-outline"/>  
+    <path class="body-outline" d="M91 42 L91 54 L109 54 L109 42 Z"/>  
+    <path class="body-outline" d="M91 49 Q78 49 67 58 L54 66 L45 111 Q44 120 52 122 L63 91 L68 139 L73 174 L127 174 L132 139 L137 91 L148 122 Q156 120 155 111 L146 66 L133 58 Q122 49 109 49 Z"/>  
+    <path class="body-outline" d="M52 68 Q42 79 38 111 L32 148 Q31 156 38 157 L45 151 L55 119 L65 88 Z"/>  
+    <path class="body-outline" d="M148 68 Q158 79 162 111 L168 148 Q169 156 162 157 L155 151 L145 119 L135 88 Z"/>  
+    <path class="body-outline" d="M73 166 L127 166 L124 211 L118 267 L103 267 L100 215 L97 267 L82 267 L76 211 Z"/>  
+    <path class="muscle" d="M68 67 Q79 57 97 66 L97 94 Q82 101 68 86 Z"/>  
+    <path class="muscle" d="M103 66 Q121 57 132 67 L132 86 Q118 101 103 94 Z"/>  
+    <path class="muscle-secondary" d="M59 62 Q67 55 76 60 L70 82 L57 88 Q51 75 59 62 Z"/>  
+    <path class="muscle-secondary" d="M141 62 Q133 55 124 60 L130 82 L143 88 Q149 75 141 62 Z"/>  
+    <path class="muscle" d="M49 91 Q56 84 62 94 L55 121 L46 125 Z"/>  
+    <path class="muscle" d="M151 91 Q144 84 138 94 L145 121 L154 125 Z"/>  
+    <path class="muscle-secondary" d="M83 101 L97 101 L97 135 L83 135 Z"/>  
+    <path class="muscle-secondary" d="M103 101 L117 101 L117 135 L103 135 Z"/>  
+    <path class="muscle-secondary" d="M83 139 L97 139 L97 158 L83 158 Z"/>  
+    <path class="muscle-secondary" d="M103 139 L117 139 L117 158 L103 158 Z"/>  
+    <path class="muscle" d="M78 174 L97 174 L94 211 L83 229 L77 208 Z"/>  
+    <path class="muscle" d="M103 174 L122 174 L123 208 L117 229 L106 211 Z"/>  
+    <path class="body-line" d="M100 54 L100 165 M67 91 L73 166 M133 91 L127 166"/>  
+  </svg>  
+</div>  
+
+<div class="anatomy-label" id="anatomyLabel">ANTERIOR MUSCLE VIEW</div>  
+
+<div class="anatomy-legend">  
+  <div class="legend-item"><span class="legend-dot"></span>Muscle utama</div>  
+  <div class="legend-item"><span class="legend-dot secondary"></span>Muscle pendukung</div>  
+</div>  
+
+<p class="notice">Ilustrasi edukasi anatomi umum, bukan pengukuran kondisi tubuh atau standar bentuk tubuh.</p>
+
+  </div>    <div class="section-head"><h2>ATTRIBUTE DETAILS</h2><span>PLAYER DATA</span></div>  
+  <div class="status-panel">  
+    <div class="status-row"><span>⚔️ Strength</span><strong id="statusStr">1</strong></div>  
+    <div class="status-row"><span>⚡ Agility</span><strong id="statusAgi">1</strong></div>  
+    <div class="status-row"><span>🛡️ Vitality</span><strong id="statusVit">1</strong></div>  
+    <div class="status-row"><span>🧠 Discipline</span><strong id="statusDis">1</strong></div>  
+  </div>  
+</section>  <!-- RECORDS -->  <section class="page" id="records">  
+  <div class="page-heading">  
+    <div class="eyebrow">PLAYER ARCHIVE</div>  
+    <h1>Records</h1>  
+    <p class="subtitle">Lihat catatan latihan dan pencapaianmu.</p>  
+  </div>    <div class="section-head"><h2>ACTIVITY CALENDAR</h2><span>TRAINING LOG</span></div>    <div class="calendar-wrap">  
+    <div class="calendar-header">  
+      <button onclick="changeMonth(-1)">‹</button>  
+      <strong id="calendarTitle">MONTH YEAR</strong>  
+      <button onclick="changeMonth(1)">›</button>  
+    </div>  
+    <div class="calendar" id="calendar"></div>  
+  </div>    <div class="section-head"><h2>ACHIEVEMENTS</h2><span>BADGE COLLECTION</span></div>  
+  <div class="badge-grid" id="badgeGrid"></div>    <div class="section-head"><h2>TRAINING HISTORY</h2><span>RECENT RECORDS</span></div>  
+  <div id="historyList"></div>  
+</section>  <!-- SETTINGS -->  <section class="page" id="settings">  
+  <div class="page-heading">  
+    <div class="eyebrow">SYSTEM CONFIGURATION</div>  
+    <h1>Settings</h1>  
+    <p class="subtitle">Atur pengalaman penggunaan DAVILA SYSTEM.</p>  
+  </div>    <div class="setting-item">  
+    <div><strong>Sound Effects</strong><p>Efek suara saat mendapatkan XP.</p></div>  
+    <button class="toggle on" id="voiceBtn" onclick="toggleVoice()"></button>  
+  </div>    <div class="setting-item">  
+    <div><strong>System Narration</strong><p>Pesan sistem saat menyelesaikan misi.</p></div>  
+    <button class="toggle on" id="narrationBtn" onclick="toggleNarration()"></button>  
+  </div>    <div class="setting-item">  
+    <div><strong>Dark Interface</strong><p>Tampilan utama sistem.</p></div>  
+    <button class="toggle on" id="themeBtn" onclick="toggleTheme()"></button>  
+  </div>    <div class="section-head"><h2>DATA MANAGEMENT</h2><span>LOCAL STORAGE</span></div>  
+  <button class="primary-btn" onclick="exportData()">EXPORT PLAYER DATA</button>  
+  <button class="primary-btn" style="background:#38203c" onclick="resetConfirm()">RESET ALL PROGRESS</button>    <p class="notice">Data disimpan di penyimpanan browser perangkat ini. Menghapus data browser dapat menghapus progress yang tersimpan. Export data secara berkala untuk membuat cadangan.</p>  
+  <p class="notice">DAVILA SYSTEM 2.0<br>SHADOW INTERFACE<br>PERSONAL TRAINING TRACKER</p>  
+</section>  </div>  <!-- NAVIGATION -->  <nav class="bottom-nav">  
+  <div class="nav-inner">  
+    <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon">⌂</span>Home</button>  
+    <button class="nav-btn" data-page="quests" onclick="showPage('quests')"><span class="nav-icon">⚔</span>Quests</button>  
+    <button class="nav-btn" data-page="statusPage" onclick="showPage('statusPage')"><span class="nav-icon">◈</span>Status</button>  
+    <button class="nav-btn" data-page="records" onclick="showPage('records')"><span class="nav-icon">▦</span>Records</button>  
+    <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙</span>Settings</button>  
+  </div>  
+</nav>  <!-- LEVEL UP MODAL -->  <div class="modal-bg" id="levelup">  
+  <div class="modal">  
+    <div class="modal-symbol">✦</div>  
+    <div class="eyebrow">SYSTEM NOTIFICATION</div>  
+    <h2 id="levelupTitle">LEVEL UP!</h2>  
+    <p id="levelupText">Your level has increased.</p>  
+    <button class="primary-btn" onclick="closeModal()">CONTINUE</button>  
+  </div>  
+</div>  <!-- RESET MODAL -->  <div class="modal-bg" id="resetModal">  
+  <div class="modal">  
+    <div class="modal-symbol">⚠️</div>  
+    <div class="eyebrow">SYSTEM WARNING</div>  
+    <h2 style="color:#fb7185">RESET PLAYER?</h2>  
+    <p>Semua progress akan dihapus, termasuk Level, XP, Attributes, Quest, Records, dan Achievement.<br><br>Tindakan ini tidak bisa dibatalkan.</p>  
+    <div class="modal-actions">  
+      <button class="cancel-btn" onclick="cancelReset()">CANCEL</button>  
+      <button class="danger-btn" onclick="executeReset()">RESET DATA</button>  
+    </div>  
+  </div>  
+</div>  <script>  
+"use strict";  
+  
+const BASE_STORAGE_KEY="davilaAriseSoloV2";
+const CURRENT_PLAYER_KEY="davilaCurrentPlayerName";
+let currentPlayerName=(localStorage.getItem(CURRENT_PLAYER_KEY)||"DAVILA").trim()||"DAVILA";
+let STORAGE_KEY=playerStorageKey(currentPlayerName);
+
+function playerStorageKey(name){
+  return BASE_STORAGE_KEY+"_player_"+encodeURIComponent(name.trim().toLocaleLowerCase("id-ID"));
+}
+
+const defaults={
+  level:1,xp:0,totalXP:0,
+  str:1,agi:1,vit:1,dis:1,
+  totalSessions:0,
+  logs:{},claimed:{},
+  sessionDates:[],
+  weeklySessions:{},
+  completedWeeks:[],
+  badges:[],
+  voice:true,narration:true,theme:"dark"
+};
+
+function cloneDefaults(){
+  return JSON.parse(JSON.stringify(defaults));
+}
+
+function loadData(){
+  try{
+    let saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    if(!saved && currentPlayerName.toLocaleLowerCase("id-ID")==="davila"){
+      saved=JSON.parse(localStorage.getItem(BASE_STORAGE_KEY)||"null");
+      if(saved)localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+    }
+    if(!saved||typeof saved!=="object")return cloneDefaults();
+    return{
+      ...cloneDefaults(),
+      ...saved,
+      logs:saved.logs||{},
+      claimed:saved.claimed||{},
+      weeklySessions:saved.weeklySessions||{},
+      sessionDates:Array.isArray(saved.sessionDates)?saved.sessionDates:[],
+      completedWeeks:Array.isArray(saved.completedWeeks)?saved.completedWeeks:[],
+      badges:Array.isArray(saved.badges)?saved.badges:[]
+    };
+  }catch(error){
+    console.error(error);
+    return cloneDefaults();
+  }
+}
+
+let data=loadData();
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(error){
+    console.error(error);
+    toast("Gagal menyimpan data browser.");
+  }
+}
+
+/* DATE */  
+  
+function dateKey(date=new Date()){  
+  const y=date.getFullYear();  
+  const m=String(date.getMonth()+1).padStart(2,"0");  
+  const d=String(date.getDate()).padStart(2,"0");  
+  return `${y}-${m}-${d}`;  
+}  
+  
+function weekKey(date=new Date()){  
+  const d=new Date(date);  
+  d.setHours(0,0,0,0);  
+  d.setDate(d.getDate()-((d.getDay()+6)%7));  
+  return dateKey(d);  
+}  
+  
+function todayKey(){return dateKey()}  
+  
+function getTodayLog(){  
+  const key=todayKey();  
+  if(!data.logs[key])data.logs[key]={};  
+  return data.logs[key];  
+}  
+  
+function getTodayClaim(){  
+  const key=todayKey();  
+  if(!data.claimed[key])data.claimed[key]={};  
+  return data.claimed[key];  
+}  
+  
+/* EXERCISES */  
+  
+const exercises=[  
+  {  
+    id:"push",  
+    name:"Push-up",  
+    target:10,  
+    unit:"repetisi",  
+    xp:25,  
+    stat:"str",  
+    icon:"💪",  
+    desc:"2 set × 5 repetisi. Bisa gunakan push-up lutut."  
+  },  
+  {  
+    id:"squat",  
+    name:"Bodyweight Squat",  
+    target:10,  
+    unit:"repetisi",  
+    xp:25,  
+    stat:"agi",  
+    icon:"🦵",  
+    desc:"2 set × 5 repetisi dengan gerakan terkontrol."  
+  },  
+  {  
+    id:"bridge",  
+    name:"Glute Bridge",  
+    target:10,  
+    unit:"repetisi",  
+    xp:20,  
+    stat:"vit",  
+    icon:"🛡️",  
+    desc:"2 set × 5 repetisi."  
+  },  
+  {  
+    id:"plank",  
+    name:"Plank",  
+    target:20,  
+    unit:"detik",  
+    xp:20,  
+    stat:"vit",  
+    icon:"⚡",  
+    desc:"2 set × 10 detik. Jaga posisi tetap nyaman."  
+  },  
+  {  
+    id:"jogging",  
+    name:"Jogging",  
+    target:10,  
+    unit:"menit",  
+    xp:30,  
+    stat:"agi",  
+    icon:"🏃",  
+    desc:"Jogging santai selama 10 menit. Atur kecepatan sesuai kemampuanmu."  
+  }  
+];  
+  
+/* RANK */  
+  
+function getRank(level){  
+  if(level>=40)return "S";  
+  if(level>=25)return "A";  
+  if(level>=15)return "B";  
+  if(level>=8)return "C";  
+  if(level>=3)return "D";  
+  return "E";  
+}  
+  
+function getRankName(){  
+  return getRank(data.level)+"-RANK HUNTER";  
+}  
+  
+/* XP */  
+  
+function addXP(amount){  
+  if(!Number.isFinite(amount)||amount<=0)return;  
+  
+  const oldLevel=data.level;  
+  const oldRank=getRank(oldLevel);  
+  
+  data.xp+=amount;  
+  data.totalXP+=amount;  
+  
+  while(data.xp>=100){  
+    data.xp-=100;  
+    data.level++;  
+    data.dis++;  
+  }  
+  
+  if(data.level>oldLevel){  
+    const newRank=getRank(data.level);  
+    let message=`Level kamu meningkat menjadi ${data.level}.`;  
+  
+    if(newRank!==oldRank)message+=` Rank baru: ${newRank}-RANK!`;  
+  
+    showLevelModal(newRank!==oldRank?"RANK UP!":"LEVEL UP!",message);  
+  }  
+  
+  saveData();  
+  renderAll();  
+}  
+  
+function showLevelModal(title,message){  
+  document.getElementById("levelupTitle").textContent=title;  
+  document.getElementById("levelupText").textContent=message;  
+  document.getElementById("levelup").classList.add("show");  
+  playSound();  
+}  
+  
+function closeModal(){  
+  document.getElementById("levelup").classList.remove("show");  
+}  
+  
+/* QUEST LOGIC */  
+  
+function getExerciseCount(id){  
+  return Number(getTodayLog()[id]||0);  
+}  
+  
+function isExerciseComplete(exercise){  
+  return getExerciseCount(exercise.id)>=exercise.target;  
+}  
+  
+function addReps(id,amount){  
+  const exercise=exercises.find(item=>item.id===id);  
+  if(!exercise)return;  
+  
+  const log=getTodayLog();  
+  const claimed=getTodayClaim();  
+  
+  if(claimed[id])return;  
+  
+  const current=Number(log[id]||0);  
+  log[id]=Math.min(exercise.target,current+amount);  
+  
+  if(log[id]>=exercise.target&&!claimed[id]){  
+    claimed[id]=true;  
+    data[exercise.stat]++;  
+  
+    addXP(exercise.xp);  
+  
+    toast(`${exercise.name} completed! +${exercise.xp} XP`);  
+    playSound();  
+  
+    checkSessionComplete();  
+    checkBadges();  
+    checkWeeklyGoal();  
+  }  
+  
+  saveData();  
+  renderAll();  
+}  
+  
+function checkSessionComplete(){  
+  const allDone=exercises.every(isExerciseComplete);  
+  if(!allDone)return;  
+  
+  const key=todayKey();  
+  
+  if(!data.sessionDates.includes(key)){  
+    data.sessionDates.push(key);  
+    data.totalSessions++;  
+  
+    const wk=weekKey();  
+    data.weeklySessions[wk]=(data.weeklySessions[wk]||0)+1;  
+  
+    saveData();  
+    checkBadges();  
+    checkWeeklyGoal();  
+  
+    toast("Daily session recorded!");  
+  }  
+}  
+  
+function checkWeeklyGoal(){  
+  const wk=weekKey();  
+  const count=data.weeklySessions[wk]||0;  
+  
+  if(count>=3&&!data.completedWeeks.includes(wk)){  
+    data.completedWeeks.push(wk);  
+    addXP(100);  
+    toast("Weekly goal complete! +100 XP");  
+    checkBadges();  
+  }  
+}  
+  
+/* BADGES */  
+  
+const badgeDefinitions=[  
+  {id:"first",name:"First Step",desc:"Selesaikan sesi pertama.",icon:"🌟",test:()=>data.totalSessions>=1},  
+  {id:"three",name:"Getting Started",desc:"Selesaikan 3 sesi.",icon:"⚔️",test:()=>data.totalSessions>=3},  
+  {id:"weekly",name:"Weekly Hunter",desc:"Selesaikan target mingguan.",icon:"🏆",test:()=>data.completedWeeks.length>=1},  
+  {id:"ten",name:"Dedicated",desc:"Selesaikan 10 sesi.",icon:"🔥",test:()=>data.totalSessions>=10},  
+  {id:"level5",name:"Level 5",desc:"Capai level 5.",icon:"💎",test:()=>data.level>=5},  
+  {id:"level10",name:"Elite Hunter",desc:"Capai level 10.",icon:"👑",test:()=>data.level>=10}  
+];  
+  
+function checkBadges(){  
+  badgeDefinitions.forEach(badge=>{  
+    if(badge.test()&&!data.badges.includes(badge.id)){  
+      data.badges.push(badge.id);  
+      toast("Badge unlocked: "+badge.name);  
+    }  
+  });  
+  saveData();  
+}  
+  
+/* WEEKLY / STREAK */  
+  
+function currentWeekSessions(){  
+  return data.weeklySessions[weekKey()]||0;  
+}  
+  
+function getStreak(){  
+  let count=0;  
+  const date=new Date();  
+  
+  if(!data.sessionDates.includes(dateKey(date))){  
+    date.setDate(date.getDate()-1);  
+  }  
+  
+  while(data.sessionDates.includes(dateKey(date))){  
+    count++;  
+    date.setDate(date.getDate()-1);  
+  }  
+  
+  return count;  
+}  
+  
+/* RENDER QUESTS */  
+  
+function renderQuests(){  
+  const container=document.getElementById("questList");  
+  const completed=exercises.filter(isExerciseComplete).length;  
+  const total=exercises.length;  
+  
+  document.getElementById("questProgressText").textContent=`${completed} / ${total}`;  
+  document.getElementById("questProgressBar").style.width=(completed/total*100)+"%";  
+  
+  container.innerHTML=exercises.map(exercise=>{  
+    const count=getExerciseCount(exercise.id);  
+    const done=isExerciseComplete(exercise);  
+    const remaining=exercise.target-count;  
+  
+    let addAmount=1;  
+    if(exercise.id==="plank")addAmount=Math.min(5,remaining);  
+  
+    const buttonLabel={  
+      push:"+1 REP",  
+      squat:"+1 REP",  
+      bridge:"+1 REP",  
+      plank:"+5 DETIK",  
+      jogging:"+1 MENIT"  
+    }[exercise.id]||"+1";  
+  
+    return`  
+      <div class="quest-card ${done?"completed":""}">  
+        <div class="quest-top">  
+          <div class="quest-icon">${exercise.icon}</div>  
+          <div class="quest-info">  
+            <h3>${exercise.name}</h3>  
+            <p>${exercise.target} ${exercise.unit}</p>  
+          </div>  
+          <div class="xp-tag">+${exercise.xp} XP</div>  
+        </div>  
+  
+        <p class="quest-desc">${exercise.desc}</p>  
+  
+        <div class="bar">  
+          <div class="bar-fill" style="width:${Math.min(100,count/exercise.target*100)}%"></div>  
+        </div>  
+  
+        <div class="quest-actions" style="margin-top:13px">  
+          <span class="count">${count}/${exercise.target}</span>  
+          <button class="add" ${done?"disabled":""}  
+            onclick="addReps('${exercise.id}',${addAmount})">  
+            ${done?"✓ COMPLETED":buttonLabel}  
+          </button>  
+        </div>  
+      </div>  
+    `;  
+  }).join("");  
+  
+  const weekly=currentWeekSessions();  
+  
+  document.getElementById("weeklyQuestBar").textContent=`${weekly} / 3`;  
+  document.getElementById("weeklyBar").style.width=Math.min(100,weekly/3*100)+"%";  
+}  
+  
+/* DASHBOARD */  
+  
+function renderDashboard(){  
+  const rank=getRank(data.level);  
+  const progress=Math.min(100,data.xp);  
+  
+  document.getElementById("rankName").textContent=rank+"-RANK HUNTER";  
+  document.getElementById("level").textContent=data.level;  
+  document.getElementById("expText").textContent=`${data.xp} / 100 XP`;  
+  document.getElementById("expBar").style.width=progress+"%";  
+  
+  document.getElementById("levelCircle").style.background=  
+    `conic-gradient(var(--cyan) ${progress*3.6}deg,#5b2c90 0deg)`;  
+  
+  ["str","agi","vit","dis"].forEach(id=>{  
+    document.getElementById(id).textContent=data[id];  
+  });  
+  
+  document.getElementById("totalXP").textContent=data.totalXP;  
+  document.getElementById("totalSessions").textContent=data.totalSessions;  
+  
+  document.getElementById("questDone").textContent=  
+    exercises.filter(isExerciseComplete).length+"/"+exercises.length;  
+  
+  document.getElementById("streak").textContent=getStreak();  
+  
+  const weekly=currentWeekSessions();  
+  
+  document.getElementById("weekProgress").textContent=weekly+" / 3";  
+  document.getElementById("weekBar").style.width=Math.min(100,weekly/3*100)+"%";  
+  
+  document.getElementById("currentDate").textContent=  
+    new Intl.DateTimeFormat("id-ID",{  
+      weekday:"long",day:"numeric",month:"long",year:"numeric"  
+    }).format(new Date());  
+}  
+  
+/* STATUS */  
+  
+function renderStatus(){  
+  document.getElementById("statusRank").textContent=getRank(data.level)+"-RANK";  
+  document.getElementById("statusLevel").textContent=data.level;  
+  document.getElementById("statusXP").textContent=data.totalXP;  
+  document.getElementById("statusSessions").textContent=data.totalSessions;  
+  
+  ["str","agi","vit","dis"].forEach(id=>{  
+    document.getElementById("status"+id.charAt(0).toUpperCase()+id.slice(1)).textContent=data[id];  
+  });  
+}  
+  
+/* CALENDAR */  
+  
+let calendarDate=new Date();  
+  
+function changeMonth(amount){  
+  calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+amount,1);  
+  renderCalendar();  
+}  
+  
+function renderCalendar(){  
+  const year=calendarDate.getFullYear();  
+  const month=calendarDate.getMonth();  
+  
+  document.getElementById("calendarTitle").textContent=  
+    new Intl.DateTimeFormat("id-ID",{month:"long",year:"numeric"}).format(calendarDate);  
+  
+  const firstDay=new Date(year,month,1).getDay();  
+  const totalDays=new Date(year,month+1,0).getDate();  
+  const names=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];  
+  
+  let html=names.map(name=>`<div class="day-name">${name}</div>`).join("");  
+  
+  for(let i=0;i<firstDay;i++)html+="<div></div>";  
+  
+  for(let day=1;day<=totalDays;day++){  
+    const date=new Date(year,month,day);  
+    const key=dateKey(date);  
+    const done=data.sessionDates.includes(key);  
+    const today=key===todayKey();  
+  
+    html+=`<div class="${done?"done":""} ${today?"today":""}">${day}</div>`;  
+  }  
+  
+  document.getElementById("calendar").innerHTML=html;  
+}  
+  
+/* BADGES AND HISTORY */  
+  
+function renderBadges(){  
+  document.getElementById("badgeGrid").innerHTML=  
+    badgeDefinitions.map(badge=>{  
+      const unlocked=data.badges.includes(badge.id);  
+  
+      return`  
+        <div class="badge-item ${unlocked?"unlocked":""}">  
+          <div class="emoji">${badge.icon}</div>  
+          <strong>${badge.name}</strong>  
+          <small>${unlocked?"UNLOCKED":badge.desc}</small>  
+        </div>  
+      `;  
+    }).join("");  
+}  
+  
+function renderHistory(){  
+  const container=document.getElementById("historyList");  
+  
+  const dates=[...data.sessionDates].sort().reverse().slice(0,20);  
+  
+  if(!dates.length){  
+    container.innerHTML='<p class="notice">Belum ada riwayat latihan.</p>';  
+    return;  
+  }  
+  
+  container.innerHTML=dates.map(date=>`  
+    <div class="history-item">  
+      <strong>${new Date(date+"T12:00:00").toLocaleDateString("id-ID",{  
+        day:"numeric",month:"long",year:"numeric"  
+      })}</strong>  
+      <span>✓ COMPLETED</span>  
+    </div>  
+  `).join("");  
+}  
+  
+/* NAVIGATION */  
+  
+function showPage(page){  
+  document.querySelectorAll(".page").forEach(item=>item.classList.remove("active"));  
+  
+  const target=document.getElementById(page);  
+  if(!target)return;  
+  
+  target.classList.add("active");  
+  
+  document.querySelectorAll(".nav-btn").forEach(btn=>{  
+    btn.classList.toggle("active",btn.dataset.page===page);  
+  });  
+  
+  window.scrollTo({top:0,behavior:"smooth"});  
+  
+  if(page==="records"){  
+    renderCalendar();  
+    renderBadges();  
+    renderHistory();  
+  }  
+  
+  if(page==="statusPage")renderStatus();  
+}  
+  
+function renderAll(){  
+  renderDashboard();  
+  renderQuests();  
+  renderStatus();  
+  renderBadges();  
+  renderHistory();  
+  updateSettings();  
+}  
+  
+/* ANATOMY */  
+  
+function changeAnatomy(view){  
+  const front=document.getElementById("frontBtn");  
+  const back=document.getElementById("backBtn");  
+  const model=document.getElementById("anatomyModel");  
+  const label=document.getElementById("anatomyLabel");  
+  
+  front.classList.toggle("active",view==="front");  
+  back.classList.toggle("active",view==="back");  
+  
+  if(view==="back"){  
+    label.textContent="POSTERIOR MUSCLE VIEW";  
+    model.setAttribute("aria-label","Ilustrasi anatomi bagian belakang");  
+  
+    model.innerHTML=`  
+      <circle cx="100" cy="25" r="17" class="body-outline"/>  
+      <path class="body-outline" d="M91 42 L91 54 L109 54 L109 42 Z"/>  
+      <path class="body-outline" d="M91 49 Q78 49 67 58 L54 66 L45 111 Q44 120 52 122 L63 91 L68 139 L73 174 L127 174 L132 139 L137 91 L148 122 Q156 120 155 111 L146 66 L133 58 Q122 49 109 49 Z"/>  
+      <path class="body-outline" d="M52 68 Q42 79 38 111 L32 148 Q31 156 38 157 L45 151 L55 119 L65 88 Z"/>  
+      <path class="body-outline" d="M148 68 Q158 79 162 111 L168 148 Q169 156 162 157 L155 151 L145 119 L135 88 Z"/>  
+      <path class="body-outline" d="M73 166 L127 166 L124 211 L118 267 L103 267 L100 215 L97 267 L82 267 L76 211 Z"/>  
+      <path class="muscle" d="M88 52 L100 48 L112 52 L132 69 L118 86 L100 76 L82 86 L68 69 Z"/>  
+      <path class="muscle-secondary" d="M59 62 Q67 55 76 60 L70 83 L57 88 Q51 75 59 62 Z"/>  
+      <path class="muscle-secondary" d="M141 62 Q133 55 124 60 L130 83 L143 88 Q149 75 141 62 Z"/>  
+      <path class="muscle" d="M78 83 L96 78 L96 135 L82 150 L69 112 Z"/>  
+      <path class="muscle" d="M122 83 L104 78 L104 135 L118 150 L131 112 Z"/>  
+      <path class="muscle-secondary" d="M49 91 Q56 84 62 94 L55 121 L46 125 Z"/>  
+      <path class="muscle-secondary" d="M151 91 Q144 84 138 94 L145 121 L154 125 Z"/>  
+      <path class="muscle-secondary" d="M96 108 L99 154 L87 163 L82 146 Z"/>  
+      <path class="muscle-secondary" d="M104 108 L101 154 L113 163 L118 146 Z"/>  
+      <path class="muscle" d="M75 165 Q86 158 99 169 L98 194 Q83 199 75 184 Z"/>  
+      <path class="muscle" d="M125 165 Q114 158 101 169 L102 194 Q117 199 125 184 Z"/>  
+      <path class="muscle-secondary" d="M78 194 L97 195 L94 233 L84 242 L77 216 Z"/>  
+      <path class="muscle-secondary" d="M122 194 L103 195 L106 233 L116 242 L123 216 Z"/>  
+      <path class="muscle" d="M83 238 L94 237 L91 266 L81 266 Z"/>  
+      <path class="muscle" d="M117 238 L106 237 L109 266 L119 266 Z"/>  
+      <path class="body-line" d="M100 53 L100 164 M67 91 L73 166 M133 91 L127 166"/>  
+    `;  
+  }else{  
+    label.textContent="ANTERIOR MUSCLE VIEW";  
+    model.setAttribute("aria-label","Ilustrasi anatomi bagian depan");  
+  
+    model.innerHTML=`  
+      <circle cx="100" cy="25" r="17" class="body-outline"/>  
+      <path class="body-outline" d="M91 42 L91 54 L109 54 L109 42 Z"/>  
+      <path class="body-outline" d="M91 49 Q78 49 67 58 L54 66 L45 111 Q44 120 52 122 L63 91 L68 139 L73 174 L127 174 L132 139 L137 91 L148 122 Q156 120 155 111 L146 66 L133 58 Q122 49 109 49 Z"/>  
+      <path class="body-outline" d="M52 68 Q42 79 38 111 L32 148 Q31 156 38 157 L45 151 L55 119 L65 88 Z"/>  
+      <path class="body-outline" d="M148 68 Q158 79 162 111 L168 148 Q169 156 162 157 L155 151 L145 119 L135 88 Z"/>  
+      <path class="body-outline" d="M73 166 L127 166 L124 211 L118 267 L103 267 L100 215 L97 267 L82 267 L76 211 Z"/>  
+      <path class="muscle" d="M68 67 Q79 57 97 66 L97 94 Q82 101 68 86 Z"/>  
+      <path class="muscle" d="M103 66 Q121 57 132 67 L132 86 Q118 101 103 94 Z"/>  
+      <path class="muscle-secondary" d="M59 62 Q67 55 76 60 L70 82 L57 88 Q51 75 59 62 Z"/>  
+      <path class="muscle-secondary" d="M141 62 Q133 55 124 60 L130 82 L143 88 Q149 75 141 62 Z"/>  
+      <path class="muscle" d="M49 91 Q56 84 62 94 L55 121 L46 125 Z"/>  
+      <path class="muscle" d="M151 91 Q144 84 138 94 L145 121 L154 125 Z"/>  
+      <path class="muscle-secondary" d="M83 101 L97 101 L97 135 L83 135 Z"/>  
+      <path class="muscle-secondary" d="M103 101 L117 101 L117 135 L103 135 Z"/>  
+      <path class="muscle-secondary" d="M83 139 L97 139 L97 158 L83 158 Z"/>  
+      <path class="muscle-secondary" d="M103 139 L117 139 L117 158 L103 158 Z"/>  
+      <path class="muscle" d="M78 174 L97 174 L94 211 L83 229 L77 208 Z"/>  
+      <path class="muscle" d="M103 174 L122 174 L123 208 L117 229 L106 211 Z"/>  
+      <path class="body-line" d="M100 54 L100 165 M67 91 L73 166 M133 91 L127 166"/>  
+    `;  
+  }  
+}  
+  
+/* SETTINGS */  
+  
+function toggleVoice(){  
+  data.voice=!data.voice;  
+  saveData();  
+  updateSettings();  
+  toast("Sound "+(data.voice?"ON":"OFF"));  
+}  
+  
+function toggleNarration(){  
+  data.narration=!data.narration;  
+  saveData();  
+  updateSettings();  
+  toast("Narration "+(data.narration?"ON":"OFF"));  
+}  
+  
+function toggleTheme(){  
+  data.theme=data.theme==="dark"?"light":"dark";  
+  saveData();  
+  updateSettings();  
+  applyTheme();  
+}  
+  
+function updateSettings(){  
+  document.getElementById("voiceBtn").classList.toggle("on",data.voice);  
+  document.getElementById("narrationBtn").classList.toggle("on",data.narration);  
+  document.getElementById("themeBtn").classList.toggle("on",data.theme==="dark");  
+}  
+  
+function applyTheme(){  
+  if(data.theme==="light"){  
+    document.documentElement.style.setProperty("--bg","#e9e4f1");  
+    document.documentElement.style.setProperty("--panel","#ffffff");  
+    document.documentElement.style.setProperty("--text","#241632");  
+    document.documentElement.style.setProperty("--muted","#766d82");  
+    document.body.style.background="#e9e4f1";  
+  }else{  
+    document.documentElement.style.setProperty("--bg","#080611");  
+    document.documentElement.style.setProperty("--panel","#110d20");  
+    document.documentElement.style.setProperty("--text","#f5f0ff");  
+    document.documentElement.style.setProperty("--muted","#89819f");  
+    document.body.style.background="radial-gradient(ellipse at 50% -20%,#39205c 0%,transparent 45%),#080611";  
+  }  
+}  
+  
+/* SOUND AND TOAST */  
+  
+function playSound(){  
+  if(!data.voice)return;  
+  
+  try{  
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;  
+    if(!AudioContextClass)return;  
+  
+    const context=new AudioContextClass();  
+    const oscillator=context.createOscillator();  
+    const gain=context.createGain();  
+  
+    oscillator.connect(gain);  
+    gain.connect(context.destination);  
+  
+    oscillator.type="sine";  
+    oscillator.frequency.setValueAtTime(540,context.currentTime);  
+    oscillator.frequency.exponentialRampToValueAtTime(850,context.currentTime+.12);  
+  
+    gain.gain.setValueAtTime(.08,context.currentTime);  
+    gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+.2);  
+  
+    oscillator.start();  
+    oscillator.stop(context.currentTime+.2);  
+    oscillator.onended=()=>context.close();  
+  }catch(error){  
+    console.warn("Audio unavailable:",error);  
+  }  
+}  
+  
+let toastTimer;  
+  
+function toast(message){  
+  const element=document.getElementById("toast");  
+  element.textContent=message;  
+  element.classList.add("show");  
+  
+  clearTimeout(toastTimer);  
+  
+  toastTimer=setTimeout(()=>{  
+    element.classList.remove("show");  
+  },2400);  
+}  
+  
+/* EXPORT */  
+  
+function exportData(){  
+  const backup={  
+    app:"DAVILA SYSTEM 2.0",  
+    exportedAt:new Date().toISOString(),  
+    data:data  
+  };  
+  
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});  
+  const url=URL.createObjectURL(blob);  
+  const link=document.createElement("a");  
+  
+  link.href=url;  
+  link.download="davila-system-backup.json";  
+  
+  document.body.appendChild(link);  
+  link.click();  
+  link.remove();  
+  
+  setTimeout(()=>URL.revokeObjectURL(url),1000);  
+  toast("Data backup berhasil dibuat.");  
+}  
+  
+/* RESET */  
+  
+function resetConfirm(){  
+  document.getElementById("resetModal").classList.add("show");  
+}  
+  
+function cancelReset(){  
+  document.getElementById("resetModal").classList.remove("show");  
+}  
+  
+function executeReset(){  
+  data=cloneDefaults();  
+  
+  try{  
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));  
+  }catch(error){  
+    console.error(error);  
+    toast("Gagal menyimpan reset. Coba lagi.");  
+    return;  
+  }  
+  
+  document.getElementById("resetModal").classList.remove("show");  
+  document.getElementById("levelup").classList.remove("show");  
+  
+  calendarDate=new Date();  
+  
+  changeAnatomy("front");  
+  applyTheme();  
+  renderAll();  
+  renderCalendar();  
+  showPage("dashboard");  
+  
+  toast("PLAYER DATA SUCCESSFULLY RESET.");  
+}  
+  
+document.getElementById("resetModal").addEventListener("click",function(event){  
+  if(event.target===this)cancelReset();  
+});  
+  
+/* INTRO */  
+  
+let arisePlayed=false;
+
+function startSystem(){
+  const input=document.getElementById("hunterNameInput");
+  const error=document.getElementById("nameError");
+  const enteredName=(input.value||"").trim();
+
+  if(!enteredName){
+    error.textContent="PLEASE ENTER YOUR HUNTER NAME.";
+    input.focus();
+    return;
+  }
+
+  currentPlayerName=enteredName.slice(0,24);
+  localStorage.setItem(CURRENT_PLAYER_KEY,currentPlayerName);
+  STORAGE_KEY=playerStorageKey(currentPlayerName);
+  data=loadData();
+
+  document.getElementById("dashboardPlayerName").textContent=currentPlayerName;
+  document.getElementById("statusPlayerName").textContent=currentPlayerName;
+  initialize();
+
+  if(!arisePlayed && data.voice){
+    arisePlayed=true;
+    const audio=document.getElementById("ariseAudio");
+    if(audio){
+      audio.currentTime=0;
+      audio.play().catch(error=>console.warn("ARISE audio unavailable:",error));
+    }
+  }else{
+    arisePlayed=true;
+  }
+
+  document.getElementById("intro").classList.add("hide");
+  if(data.narration)toast("SYSTEM ONLINE. WELCOME, "+currentPlayerName.toUpperCase()+".");
+}  
+  
+/* INITIALIZATION */  
+  
+function initialize(){  
+  checkBadges();  
+  applyTheme();  
+  
+  if(!data.logs[todayKey()])data.logs[todayKey()]={};  
+  if(!data.claimed[todayKey()])data.claimed[todayKey()]={};  
+  
+  renderAll();  
+  renderCalendar();  
+  changeAnatomy("front");  
+  saveData();  
+}  
+  
+document.getElementById("hunterNameInput").value=currentPlayerName;
+document.getElementById("hunterNameInput").addEventListener("input",function(){
+  document.getElementById("nameError").textContent="";
+});
+document.getElementById("hunterNameInput").addEventListener("keydown",function(event){
+  if(event.key==="Enter")startSystem();
+});
+
+initialize();
+</script>  
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker:", err));
+  });
+}
+</script>
+
+</body>  
+</html>
